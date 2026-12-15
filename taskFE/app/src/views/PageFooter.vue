@@ -44,26 +44,12 @@
             data-testid="icp-link"
           >{{ icpBeian }}</a>
         </p>
-        <p class="mt-2">
-          <a
-            :href="agplSourceUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-gray-400 hover:text-white underline underline-offset-2"
-            data-testid="agpl-source-link"
-            title="本服务源码（AGPL-3.0 第 13 条）"
-          >{{ agplSourceLabel }}</a>
-        </p>
       </div>
     </div>
   </footer>
 </template>
 
 <script setup>
-import { AGPL_SOURCE_URL, AGPL_SOURCE_LABEL } from '../utils/agplSourceInfo.js'
-
-const agplSourceUrl = AGPL_SOURCE_URL
-const agplSourceLabel = AGPL_SOURCE_LABEL
 // SSOT: conf/frontend/vue/config.yaml icpBeian → Vite VITE_ICP_BEIAN
 const icpBeian = String(import.meta.env.VITE_ICP_BEIAN || '').trim()
 </script>
