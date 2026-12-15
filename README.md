@@ -23,7 +23,7 @@ Copyright (c) 2025～2026 ljy124818167@qq.com
 
 ```bash
 git clone <本仓库 URL>
-cd ram-mount-AGPL   # 或你的本地目录名
+cd daydaymoney   # 或你的本地目录名
 # 子仓按 .gitmodules 独立 clone；可用项目既有脚本批量拉取，勿假设单次 --recurse-submodules 即可齐套
 ```
 
@@ -78,8 +78,8 @@ cd runAll && ./run.sh
 
 ## 许可
 
-本仓库以 **GNU Affero General Public License v3.0 (AGPL-3.0)** 授权。完整条款见 [LICENSE](./LICENSE)。
+本仓库自有代码以 **MIT License** 授权。完整条款见 [LICENSE](./LICENSE)。
 
-- 您可以在遵守 AGPL-3.0 的前提下使用、修改、分发本软件（含商业使用）。
-- 若通过网络提供本软件的修改版本，必须向用户提供对应完整源代码（AGPL 第 13 条）。
+- 您可以自由使用、修改、分发本软件（含商业使用），须保留版权声明与许可文本。
+- 随仓库分发的第三方组件仍按其各自许可证提供，本 MIT 许可不改变那些组件的原许可。例如：`gitService/gitlab-ce` 为 AGPL-3.0，`trae-agent` 为 MIT（ByteDance），`DaydaymoneyGrafana` 与 `sdk/wechatpay-go` 等云 SDK 为 Apache-2.0。
 

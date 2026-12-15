@@ -3,7 +3,7 @@
 > 仅存放本地可执行、无阻塞的 pending 项。分流规则见 [OPTIMIZATION_TODOS.ai.md](./OPTIMIZATION_TODOS.ai.md)。
 > 阻塞：[BLOCK_TODO_BROWSER.md](./BLOCK_TODO_BROWSER.md) · [BLOCK_TODO_OPS.md](./BLOCK_TODO_OPS.md) · [BLOCK_TODO_INFRA.md](./BLOCK_TODO_INFRA.md)；产品：[PRODUCT_DECISIONS.md](./PRODUCT_DECISIONS.md)；完成：[OPTIMIZATION_TODOS_COMPLETED.md](./OPTIMIZATION_TODOS_COMPLETED.md)。
 
-- **Count**: 11
+- **Count**: 12
 
 
 ### OPT-20260911-001 — 有 Docker/MySQL 时补跑 bootstrap-admin 随机密码集成测
@@ -100,4 +100,14 @@
 - **Why**: 需运行时确认线上 bundle/服务已加载修复。
 - **How to apply**: 精准重启登记已写入 `.runall/precise_restart_services.txt`。
 - **Deploy (2026-09-05 夜间)**: 服务与 bundle 已就绪——taskProjectService bin 19:07 构建含 7cc4fd7；线上 FE 已提升至 release 20260904190805（含 FE fd55001）。仅剩运行时验收：E2E 账号访问目标项目 proj_883640741912408064 被重定向到租户项目列表（仅 ram-work--gitlab-sh-1 / somanyad-github 可见），且换镜像会改动真实运行项目，需有该 project 权限的账号/交互会话执行。
+
+
+### OPT-20261215-001 — 把 MIT 许可同步到仍独立存在的子仓远端
+
+- **Status**: pending
+- **Created**: 2026-12-15
+- **Context**: 本会话在扁平 meta 工作区把 30 份自有 AGPL `LICENSE` 换成 MIT。`.gitmodules` 仍登记 `task2money/<repo>` 独立远端，当前环境这些路径没有嵌套 `.git`。若那些远端仍在单独发布，它们的 `LICENSE` 可能还是 AGPL-3.0。
+- **Action**: (1) 对 `.gitmodules` 里每个 `path`，用 `gh api repos/task2money/<name>/contents/LICENSE --jq .content` 看首行；(2) 首行仍是 GNU AGPL 的仓库，提交与本仓相同的 MIT `LICENSE` 及 README 许可段并推送；(3) 第三方仓（`trae-agent`、`sdk`、`DaydaymoneyGrafana`、`gitService` 内的 gitlab-ce）不要改成 MIT。
+- **Why**: 只改扁平树时，独立子仓远端会继续以 AGPL-3.0 对外授权，和本仓 MIT 声明不一致。
+- **How to apply**: `.gitmodules`；各子仓根 `LICENSE`。验收：对每个可达的自有仓执行上述 `gh api`，断言解码后首行为 `MIT License`，退出码 0；不可达仓库打印名字，不把失败当成已同步。
 
